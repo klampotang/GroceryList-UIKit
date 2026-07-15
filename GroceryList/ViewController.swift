@@ -15,12 +15,14 @@ class ViewController: UIViewController {
         button.backgroundColor = .systemGreen
         button.setImage(UIImage(systemName: "plus"), for: .normal)
         button.setTitleColor(.systemBlue, for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
     
     private lazy var groceryItemTextField: UITextField = {
         let textField = UITextField()
         textField.placeholder = "Enter item"
+        textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
     
@@ -42,6 +44,7 @@ class ViewController: UIViewController {
         let collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
         collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         collectionView.backgroundColor = .systemBackground
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
         return collectionView
     }()
 
@@ -52,27 +55,29 @@ class ViewController: UIViewController {
         setupCollectionView()
         view.addSubview(addGroceryButton)
         view.addSubview(groceryItemTextField)
+        
+        NSLayoutConstraint.activate([
+            collectionView.topAnchor.constraint(equalTo: view.topAnchor),
+            collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: groceryItemTextField.topAnchor),
+            
+            groceryItemTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
+            groceryItemTextField.trailingAnchor.constraint(lessThanOrEqualTo: addGroceryButton.leadingAnchor, constant: -8),
+            groceryItemTextField.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -8),
+            groceryItemTextField.heightAnchor.constraint(equalToConstant: 50.0),
+            
+            addGroceryButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
+            addGroceryButton.bottomAnchor.constraint(equalTo: groceryItemTextField.bottomAnchor),
+            addGroceryButton.widthAnchor.constraint(equalToConstant: 30.0),
+            addGroceryButton.heightAnchor.constraint(equalToConstant: 30.0)
+        ])
     }
     
     private func setupCollectionView() {
         view.addSubview(collectionView)
         collectionView.register(GroceryItemCell.self, forCellWithReuseIdentifier: GroceryItemCell.reuseIdentifier)
         collectionView.dataSource = self
-    }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        
-        let buttonSize = CGSize(width: 50, height: 50)
-        addGroceryButton.frame = CGRect(x: view.bounds.width - buttonSize.width - 8, y: view.bounds.height - view.safeAreaInsets.bottom - buttonSize.height, width: buttonSize.width, height: buttonSize.height)
-        addGroceryButton.layer.cornerRadius = 25.0
-
-        let textFieldSize = CGSize(width: view.bounds.width - buttonSize.width, height: 50)
-        groceryItemTextField.frame = CGRect(x: 8, y: view.bounds.height - textFieldSize.height - view.safeAreaInsets.bottom, width: textFieldSize.width, height: textFieldSize.height)
-        
-        let collectionViewMaxHeight = view.bounds.height - (buttonSize.height)
-        let collectionViewSize = CGSize(width: view.bounds.width, height: collectionViewMaxHeight)
-        collectionView.frame = CGRect(x: 0, y: 0, width: collectionViewSize.width, height: collectionViewSize.height)
     }
     
     @objc private func addGroceryAction() {

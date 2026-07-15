@@ -1,6 +1,6 @@
 //
 //  AppDelegate.swift
-//  XInterview
+//  GroceryList
 //
 //  Created by Kelly Lampotang on 7/15/26.
 //

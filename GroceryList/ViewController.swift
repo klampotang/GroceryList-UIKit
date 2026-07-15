@@ -8,7 +8,7 @@
 import UIKit
 
 class ViewController: UIViewController {
-    var groceryItems = [GroceryItem]()
+    private var groceryItems = [GroceryItem]()
     private lazy var addGroceryButton: UIButton = {
         let button = UIButton()
         button.addTarget(self, action: #selector(addGroceryAction), for: .touchUpInside)
@@ -80,7 +80,10 @@ class ViewController: UIViewController {
         let groceryItem = GroceryItem(name: groceryText)
         groceryItemTextField.text = ""
         groceryItems.append(groceryItem)
-        collectionView.reloadData()
+    
+        let newIndexPath = IndexPath(item: groceryItems.count - 1, section: 0)
+        collectionView.insertItems(at: [newIndexPath])
+        collectionView.reloadItems(at: [newIndexPath])
     }
 }
 
@@ -90,7 +93,7 @@ extension ViewController: UICollectionViewDataSource {
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "GroceryItemCell", for: indexPath) as? GroceryItemCell else {
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: GroceryItemCell.reuseIdentifier, for: indexPath) as? GroceryItemCell else {
             return UICollectionViewCell()
         }
         cell.configure(with: groceryItems[indexPath.row])
